@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - PureCup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo"><img src="images/logo-icon.png" alt="PureCup"><span class="logo-text">PureCup</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#benefits">Benefits</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#how-to-use">How to Use</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+</header>
+
+<div class="discount-banner">
+    <img class="banner-icon" src="images/icons/icon-tags.png" alt=""> Festive Offer: Flat 20% OFF on all sizes + FREE cotton pouch worth ₹199 — use code <strong>PURE20</strong> at checkout
+</div>
+
+<section class="page-header">
+    <div class="eyebrow" style="justify-content:center">Shop the Range</div>
+    <h1>Shop PureCup</h1>
+    <p>Pick your size and place an order in a few clicks</p>
+</section>
+
+<!-- ================= PRODUCT GRID ================= -->
+
+<section class="shop-grid" id="shopGrid">
+
+    <div class="product-card featured" data-id="kit">
+        <div class="badge">Best Value</div>
+        <img class="product-photo" src="images/box-and-pouch-2.jpg" alt="PureCup Starter Kit with pouch">
+        <div class="size-chip size-kit">Kit</div>
+        <h2>PureCup Starter Kit</h2>
+        <div class="stars">★★★★★ <span>(97)</span></div>
+        <p>Cup + sterilising pouch + travel case. Everything a first-time user needs.</p>
+        <div class="price-row">
+            <span class="price">₹699</span>
+            <span class="old-price">₹899</span>
+        </div>
+        <button class="btn view-details">View Details</button>
+    </div>
+
+    <div class="product-card" data-id="medium">
+        <div class="badge">Most Popular</div>
+        <img class="product-photo" src="images/purple-cups-hands.jpg" alt="PureCup Classic Medium - Lavender">
+        <div class="size-chip size-m">M</div>
+        <h2>PureCup Classic — Medium</h2>
+        <div class="stars">★★★★★ <span>(342)</span></div>
+        <p>Regular flow, 25–30 ml. Ideal for most users on regular days.</p>
+        <div class="price-row">
+            <span class="price">₹499</span>
+            <span class="old-price">₹649</span>
+        </div>
+        <button class="btn view-details">View Details</button>
+    </div>
+
+    <div class="product-card" data-id="small">
+        <div class="badge">20% OFF</div>
+        <img class="product-photo" src="images/green-cup-in-hand-2.jpg" alt="PureCup Classic Small - Sage Green">
+        <div class="size-chip size-s">S</div>
+        <h2>PureCup Classic — Small</h2>
+        <div class="stars">★★★★★ <span>(186)</span></div>
+        <p>Light flow, 20–25 ml. Best suited for teens &amp; first-time users.</p>
+        <div class="price-row">
+            <span class="price">₹499</span>
+            <span class="old-price">₹649</span>
+        </div>
+        <button class="btn view-details">View Details</button>
+    </div>
+
+    <div class="product-card" data-id="large">
+        <div class="badge">20% OFF</div>
+        <img class="product-photo" src="images/sand-cup-oil-tray.jpg" alt="PureCup Classic Large - Sand Beige">
+        <div class="size-chip size-l">L</div>
+        <h2>PureCup Classic — Large</h2>
+        <div class="stars">★★★★☆ <span>(129)</span></div>
+        <p>Heavy flow, 30–35 ml. Best suited for those over 30 or post-childbirth.</p>
+        <div class="price-row">
+            <span class="price">₹549</span>
+            <span class="old-price">₹699</span>
+        </div>
+        <button class="btn view-details">View Details</button>
+    </div>
+
+</section>
+
+<!-- ================= PRODUCT DETAIL (Amazon-style) ================= -->
+
+<section class="product-detail" id="productDetail">
+
+    <button class="back-link" id="backToShop">&larr; Back to all products</button>
+
+    <div class="detail-main">
+
+        <div class="detail-gallery">
+            <img class="detail-main-img" id="detailMainImg" src="" alt="">
+            <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+
+        <div class="detail-info">
+            <span class="size-chip" id="detailSizeChip"></span>
+            <h2 id="detailTitle"></h2>
+            <div class="stars" id="detailStars"></div>
+
+            <div class="price-row big">
+                <span class="price" id="detailPrice"></span>
+                <span class="old-price" id="detailOldPrice"></span>
+                <span class="discount-tag" id="detailDiscount"></span>
+            </div>
+
+            <p id="detailDescription"></p>
+
+            <ul class="features-list" id="detailFeatures"></ul>
+
+            <div class="qty-row">
+                <label for="detailQty">Quantity</label>
+                <input type="number" id="detailQty" min="1" value="1">
+            </div>
+
+            <div class="order-buttons">
+                <button class="btn" id="detailBuyNow">Buy Now</button>
+                <button class="btn secondary" id="detailAddOrder">Add to Order Form</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="size-reference">
+        <h3>Not sure which size?</h3>
+        <div class="size-reference-grid">
+            <div><span class="dot dot-s"></span> <strong>S — Light flow</strong> (20–25 ml) — teens &amp; light flow days</div>
+            <div><span class="dot dot-m"></span> <strong>M — Regular flow</strong> (25–30 ml) — regular days</div>
+            <div><span class="dot dot-l"></span> <strong>L — Heavy flow</strong> (30–35 ml) — heavy flow days</div>
+        </div>
+    </div>
+
+    <h3 class="similar-heading">Customers also viewed</h3>
+    <div class="similar-products" id="similarProducts"></div>
+
+</section>
+
+<!-- ================= PACKAGING ================= -->
+
+<section class="content-section packaging-section">
+    <h2>Packaging</h2>
+    <p>Every PureCup arrives in recyclable packaging with a reusable cotton storage pouch — nothing wasted.</p>
+    <img class="wide-figure" src="images/packaging-infographic.jpg" alt="PureCup packaging and box">
+
+    <div class="guide-panel">
+        <img class="qr-code" src="images/qr-guide.png" alt="QR code linking to the PureCup easy-start guide">
+        <div>
+            <h3>Scan for the Easy Start Guide</h3>
+            <p>Every box includes this code — it links to a short video covering how to use, sizing and cleaning, plus the FAQs.</p>
+            <a class="btn" href="https://www.youtube.com/@purecup" target="_blank" rel="noopener">Watch the Guide</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ORDER FORM ================= -->
+
+<section class="order-section" id="orderSection">
+
+    <h2>Place Your Order</h2>
+    <p class="order-subtext">Fill in your details below and we'll confirm your order shortly.</p>
+
+    <form id="orderForm">
+
+        <label>Selected Product</label>
+        <select id="product" required>
+            <option value="">-- Choose a product --</option>
+            <option value="PureCup Classic - Small (₹499)">PureCup Classic — Small (₹499)</option>
+            <option value="PureCup Classic - Medium (₹499)">PureCup Classic — Medium (₹499)</option>
+            <option value="PureCup Classic - Large (₹549)">PureCup Classic — Large (₹549)</option>
+            <option value="PureCup Starter Kit (₹699)">PureCup Starter Kit (₹699)</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" id="quantity" min="1" value="1">
+
+        <label>Full Name</label>
+        <input type="text" id="orderName" placeholder="Enter your name">
+
+        <label>Phone Number</label>
+        <input type="tel" id="orderPhone" placeholder="Enter your phone number">
+
+        <label>Email</label>
+        <input type="email" id="orderEmail" placeholder="Enter your email">
+
+        <label>Delivery Address</label>
+        <textarea id="orderAddress" rows="4" placeholder="Enter your full delivery address"></textarea>
+
+        <div class="order-buttons">
+            <button type="submit" class="btn">Place Order</button>
+            <button type="button" id="whatsappOrder" class="btn secondary">Order via WhatsApp</button>
+        </div>
+
+        <p id="orderMessage"></p>
+
+    </form>
+
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <img src="images/logo-footer.png" alt="PureCup">
+            <p>Reusable, medical-grade silicone menstrual cups designed for comfort, confidence and a cleaner planet.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="about.html#how-to-use">How to Use</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="faq.html">FAQs</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Get in Touch</h4>
+            <ul>
+                <li>info@purecup.com</li>
+                <li>+91 98765 43210</li>
+                <li>Mumbai, India</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 PureCup | Menstrual Health Awareness</p>
+
+        <div class="social-links">
+            <a href="https://instagram.com/purecup" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 2.01.24 2.48.42a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.18.47.37 1.31.42 2.48.07 1.25.07 1.65.07 4.85s0 3.6-.07 4.85c-.05 1.17-.24 2.01-.42 2.48a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.47.18-1.31.37-2.48.42-1.25.07-1.65.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-2.01-.24-2.48-.42a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.18-.47-.37-1.31-.42-2.48C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.05-1.17.24-2.01.42-2.48A4.9 4.9 0 0 1 3.84 3.9 4.9 4.9 0 0 1 5.6 2.75c.47-.18 1.31-.37 2.48-.42C9.33 2.26 9.7 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.73-.34.34-.55.67-.73 1.13-.14.35-.3.87-.34 1.83C3.17 8.53 3.17 8.9 3.17 12s0 3.47.07 4.7c.04.96.2 1.48.34 1.83.18.46.39.79.73 1.13.34.34.67.55 1.13.73.35.14.87.3 1.83.34 1.23.07 1.59.07 4.73.07s3.5 0 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.73.34-.34.55-.67.73-1.13.14-.35.3-.87.34-1.83.07-1.23.07-1.59.07-4.7s0-3.47-.07-4.7c-.04-.96-.2-1.48-.34-1.83a3.1 3.1 0 0 0-.73-1.13 3.1 3.1 0 0 0-1.13-.73c-.35-.14-.87-.3-1.83-.34C15.5 4 15.14 4 12 4Zm0 3.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 1.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm4.8-2a1.08 1.08 0 1 1 0 2.16 1.08 1.08 0 0 1 0-2.16Z"/></svg>
+            </a>
+            <a href="https://twitter.com/purecup" target="_blank" rel="noopener" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 5.94c-.77.35-1.6.58-2.46.68a4.3 4.3 0 0 0 1.88-2.37 8.6 8.6 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.16 4.6a4.28 4.28 0 0 0 1.32 5.71 4.25 4.25 0 0 1-1.94-.54v.06a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.29 4.29 0 0 0 4 2.98 8.58 8.58 0 0 1-5.32 1.83c-.35 0-.69-.02-1.03-.06A12.1 12.1 0 0 0 8.29 20.7c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.36-.01-.53a8.3 8.3 0 0 0 2.05-2.12Z"/></svg>
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.26 4.86L2 22l5.31-1.28a9.9 9.9 0 0 0 4.73 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm0 18.2h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.15.76.76-3.08-.2-.32a8.2 8.2 0 0 1-1.26-4.36c0-4.55 3.7-8.25 8.35-8.25 2.23 0 4.32.87 5.9 2.45a8.24 8.24 0 0 1 2.44 5.86c0 4.55-3.7 8.27-8.34 8.27Zm4.57-6.19c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.13-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.15-.26-.02-.4.11-.52.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01a.92.92 0 0 0-.67.31c-.23.25-.87.85-.87 2.08s.9 2.41 1.02 2.58c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.17-.48-.3Z"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
